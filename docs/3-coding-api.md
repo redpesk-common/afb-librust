@@ -103,8 +103,8 @@ impl AfbApiControls for ApiUserData {
 
 Except in special cases, like tests, all APIs expose some user-defined verbs. While lib-afb framework only supports a flat hierarchy of api/verb, afb-librust allows grouping verbs when they share a common prefix or access control privilege/loa.
 
-* Verbs optionally carry a static private userdata call context. When defined, verbs callback receive an extra userdata parameter.
-* Verbs systematically receive a request, this request is used as a global libafb handle within the callback
+* Verbs optionally carry a static private userdata call context. When defined, verbs callback receives an extra userdata parameter.
+* Verbs systematically receive a request. This request is used as a global libafb handle within the callback.
 * Verbs optionally receive parameters. Those parameters are typed with builtin libafb/types (i.e. int, jsonc, string,...), or respond
       to a custom user defined type, as ```MySimpleType``` in the following example. Note that custom encoding/decoding functions are
       automatically implemented.
@@ -234,16 +234,16 @@ Events can be split in two classes:
 * events you receive
 * events you send
 
-Receiving events is very similar to a standard api/verb request callback. Received event is a special form of unattended request where:
+Receiving events is very similar to a standard api/verb request callback. A received event is a special form of unattended request where:
 
-* no response to the sender is possible.
+* no response to the sender is possible
 * no permission or authentication is possible
 * no session is defined
 * request handle is replaced with an event handle
 * event callback uses ```.set_callback()``` optionally ```.set_context()```
 * you subscribe to an event pattern in place of an api/verb
 * input arguments and userdata are the same as for api/verb
-* event should be register in the API either directly or through a group
+* event should be registered in the API either directly or through a group
 
 ```rust
 // event callback is similar to verb callback expect for AfbEventRegister!
@@ -275,11 +275,11 @@ When sending an event you have to:
 * create the event
 * subscribe/unsubscribe client to event from the request
 
-AFB events require to be attached to an API. As a result they are typically created from API control callback at init time when API reaches 'ready' state. Note that it is the developer's responsibility to make AfbEvent handle visible from both the functions that create the event and the function that use the event. As Rust is not friendly with mutable statics, the best place to keep track of event handle is either the API userdata or verb VcbData when a unique verb is use for both subscribe and unsubscribe.
+AFB events require to be attached to an API. As a result they are typically created from API control callback at init time when API reaches 'ready' state. Note that it is the developer's responsibility to make AfbEvent handle visible from both the functions that create the event and the function that use the event. As Rust is not friendly with mutable statics, the best place to keep track of event handle is either the API userdata or verb VcbData when a unique verb is used for both subscribe and unsubscribe.
 
 Note than when event handle is stored within API user data, it is the responsibility of the developer to downcast from generic AfbApiControls trait to custom API user data as defined by developer.
 
-Note: to keep following example as simple as possible (subscribe, unsubscribe, push) actions are implemented in 3 different verbs, which is very rare. Most of the time events are generated because some data need to be publish, and event push is attached to reading a device, a timer and anything that produces data asynchronously from a request.
+Note: to keep following example as simple as possible actions (subscribe, unsubscribe, push) are implemented in 3 different verbs, which is very rare. Most of the time events are generated because some data need to be published, and event push is attached to reading a device, a timer or anything that produces data asynchronously from a request.
 
 ```rust
 use ApiUserData;
@@ -400,7 +400,7 @@ Delay timers are simpler and run only once. They take two params
 * delay: time in ms before raising the callback
 * watchdog: maximum time in second to run the callback
 
-After delay expiry, the callback is activated with signal==0. If ever callback runs longer than watchdog, callback is activated again with a signal value!=0.
+After delay expiry, the callback is activated with signal==0. Should callback run for longer than the watchdog, it would be activated again with a signal value!=0.
 
 ```rust
 // Job verb data is valid during all verb lifecycle

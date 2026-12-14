@@ -92,8 +92,8 @@ let testb= AfbTapTest::new("MySimpleData", "rust-api", "verb_typed")
 
 ## Adding test to group
 
-When not pushed directly into AUTORUN group, tests are added in a user defined group. Note that when using API/Ondemand mode each
-group generates a verb that executes corresponding group, when each test within the group generates a verb prefixed with group/uid.
+When not pushed directly into AUTORUN group, tests are added in a user defined group. Note that, when using API/Ondemand mode, each
+group generates a verb that executes corresponding group, and each test within the group generates a verb prefixed with group/uid.
 
 ```rust
 let loa_group= AfbTapGroup::new("check-loa")
