@@ -7,6 +7,6 @@ provides a safe native Rust API to full libafb binding functionalities.
 
 For more information about installation, run and tests, click on the following links:
 
-* [Installation Guide](./2-installation_guide.html)
-* [Rust Binding API](./3-configuration.html)
-* [Running and Testing](./4-running_and_testing.html)
+* [Installation Guide]({% chapter_link Rust_binding.installation-guide %})
+* [Rust Binding API]({% chapter_link Rust_binding.rust-binding-api %})
+* [Running and Testing]({% chapter_link Rust_binding.testing-your-rust-api %})
