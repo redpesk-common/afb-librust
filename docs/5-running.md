@@ -2,7 +2,7 @@
 
 ## Testing
 
-Make sure that your dependencies are reachable from rust scripting engine, before starting your test.
+Make sure that your dependencies are reachable from Rust scripting engine before starting your test.
 
 ```bash
     afb-binder -vvv --config=afb-samples/etc/binding-config.json
@@ -11,24 +11,24 @@ Make sure that your dependencies are reachable from rust scripting engine, befor
 
 ## Debugging from vscode/codium
 
-Rust generate standard ELF object and either gdb or lldb permit Rust source debug. Nevertheless in
-order gdb/lldb to understand RUST memory structures rust-lldb/rust-gdb should be installed. When installing
-with ```rustup``` rust-lldb is installed by default.
+Rust generates standard ELF objects and either gdb or lldb allows Rust source debug. Nevertheless, in
+order for gdb/lldb to understand RUST memory structures, rust-lldb/rust-gdb should be installed. When installing
+with ```rustup```, rust-lldb is installed by default.
 
-On vscode/codium install following extensions
+On vscode/codium install the following extensions:
 
 * Rust-analyzer
 * CodeLLDB
 * Clangd
-* Dev-Container (for containerized SDK local-builder)
+* Dev-Container (for containerized SDK local builder)
 
 ## Compiling/debugging from a container
 
-check https://github.com/fulup-bzh/mkTinyRootFs
+In order to create a tiny rootfs directly from your standard desktop config, check [https://github.com/fulup-bzh/mkTinyRootFs](https://github.com/fulup-bzh/mkTinyRootFs)
 
 ## Configure binder services/options
 
-As rust binding are 100% compatible with C/C++ ones also afb-rust does not require any new option/config.
+As Rust binding are 100% compatible with C/C++ ones, afb-rust does not require any new option/config.
 
 ```bash
 # start binder process using a config.json file

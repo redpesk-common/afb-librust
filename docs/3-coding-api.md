@@ -1,8 +1,8 @@
 # Coding binding APIs
 
-## Beginning your first rust binding file
+## Beginning your first Rust binding file
 
-At first your file should start with code:
+At first your file should start with this code:
 
 ```rust
 // import libafb dependencies
@@ -12,19 +12,19 @@ extern crate afbv4;
 use afbv4::prelude::*;
 ```
 
-This code will allow you to use rust binding code in your program.
+These lines will allow you to use Rust binding code in your program.
 
-## Exposing api
+## Exposing API
 
-Rust is not very friendly with static mutable variables also contrarily to C/C++ versions, afb-librust exposes an 'object' centric API where all static data are hidden from the developer.
+Rust is not very friendly with static mutable variables thus, contrarily to C/C++ versions, afb-librust exposes an 'object' centric API where all static data are hidden from the developer.
 
-Rust-libafb binding main entry point is implemented trough ```AfbBindingRegister!(my_init_callback)``` that fake C/C++ afb-v4 binding entry points.
-At binding loading time afb-binder will call ```my_init_callback``` passing api config as jsonc object as input parameter.
+rust-libafb binding main entry point is implemented through ```AfbBindingRegister!(my_init_callback)``` that fakes C/C++ afb-v4 binding entry points.
+At binding loading time afb-binder will call ```my_init_callback``` passing API config as jsonc object as input parameter.
 
-**Note: that by default any created API received two builtin verbs.**
+**Note: by default any created API receives two builtin verbs.**
 
-* ```api/ping``` typically use to check if binding/api is alive or not.
-* ```api/info``` api introspection verb used with debug and monitoring.
+* ```api/ping``` typically used to check if binding/api is alive or not.
+* ```api/info``` API introspection verb used with debug and monitoring.
 
 ```rust
 // check afb-samples/demo-binding.rs for full code
@@ -101,24 +101,24 @@ impl AfbApiControls for ApiUserData {
 
 ## Exposing verbs
 
-Except in special case as test, all API exposed some user-defined verbs. While lib-afb framework only support a flat hierarchy of api/verb, afb-librust permits to group verb when they share a common prefix or access control privilege/loa.
+Except in special cases, like tests, all APIs expose some user-defined verbs. While lib-afb framework only supports a flat hierarchy of api/verb, afb-librust allows grouping verbs when they share a common prefix or access control privilege/loa.
 
-* Verb optionally carry a static private userdata call context. When defined verb callback receive an extra userdata parameter.
-* Verb systematically receive a request, this request is used as a global libafb handle within the callback
-* Verb optionally receive parameters. Those parameters are typed with builtin libafb/types (i.e. int,jsonc,string,...) or respond
-      to a custom user defined type as ```MySimpleType``` in following sample. Note that custom encoding/decoding function are
-      implemented automatically.
+* Verbs optionally carry a static private userdata call context. When defined, verbs callback receive an extra userdata parameter.
+* Verbs systematically receive a request, this request is used as a global libafb handle within the callback
+* Verbs optionally receive parameters. Those parameters are typed with builtin libafb/types (i.e. int, jsonc, string,...), or respond
+      to a custom user defined type, as ```MySimpleType``` in the following example. Note that custom encoding/decoding functions are
+      automatically implemented.
 
-To create a verb developer should:
+To create a verb, a developer should:
 
 * link verb callback ```.set_callback(my_callback)```
 * optionally link verb with userdata ```.set_context (myStruct {init values})```
-* implement api logic ```callback(request, params, vcbdata)```
+* implement API logic ```callback(request, params, vcbdata)```
 * create verb object with ```AfbVerb::new("verb-uid")```
 * optionally register custom user-defined data type ```AfbDataConverter!() + simple_data::register()```
 * finally add the verb to the API or to a group with ```api.ad_verb(handle{})```
 
-***Warning: when defined user vcbdata struct/type should be unique to module namespace***
+***Warning: when defined, user vcbdata struct/type should be unique to module namespace***
 
 ```rust
 // extract from afb-samples/demo-verb*.rs
@@ -185,11 +185,11 @@ AfbVerb::new("my-simple-verb")
         .finalize()
 ```
 
-## API/RQT Subcalls
+## API/RQT subcalls
 
-Both synchronous and asynchronous call are supported. The fact the subcall is done from a request or an api context is abstracted to the user; both model share the same method signature. When doing it from RQT context client security context is not propagated and remove event are claimed by the rust api.
+Both synchronous and asynchronous calls are supported. The fact the subcall is done from a request or an API context is abstracted to the user; both models share the same method signature. When doing it from RQT context, client security context is not propagated and remove events are claimed by the Rust API.
 
-Explicit response to a request is done with ```request.reply(data, status)```. When returning more than one arguments, those one should be packed with ```AfbParams::new().push()...```
+Explicit response to a request is done with ```request.reply(data, status)```. When returning more than one arguments, those should be packed with ```AfbParams::new().push()...```
 
 ```rust
 // async response callback uses standard (AfbVerbRegister!) callback
@@ -232,18 +232,18 @@ match AfbSubCall::call_sync(handle, "api-test", "ping", AFB_NO_DATA) {
 Events can be split in two classes:
 
 * events you receive
-* events you sent
+* events you send
 
 Receiving events is very similar to a standard api/verb request callback. Received event is a special form of unattended request where:
 
 * no response to the sender is possible.
 * no permission or authentication is possible
 * no session is defined
-* request handle is replace with an event handle
+* request handle is replaced with an event handle
 * event callback uses ```.set_callback()``` optionally ```.set_context()```
 * you subscribe to an event pattern in place of an api/verb
 * input arguments and userdata are the same as for api/verb
-* event should be register in the API either directly or thought a group
+* event should be register in the API either directly or through a group
 
 ```rust
 // event callback is similar to verb callback expect for AfbEventRegister!
@@ -270,16 +270,16 @@ let group=  AfbGroup::new("event")
         .finalize()
 ```
 
-When sending event you have to:
+When sending an event you have to:
 
 * create the event
 * subscribe/unsubscribe client to event from the request
 
-Afb Events require to be attached to an API. As a result they are typically created from API control callback at init time when API reaches 'ready' state. Note that it is developer responsibility to make AfbEvent handle visible from both the function that create the event to the function that use the event. As Rust is not friendly with mutable static, the best place to keep track of event handle is either the Api userdata or Verb VcbData when a unique verb is use for both subscribe+unsubscribe.
+AFB events require to be attached to an API. As a result they are typically created from API control callback at init time when API reaches 'ready' state. Note that it is the developer's responsibility to make AfbEvent handle visible from both the functions that create the event and the function that use the event. As Rust is not friendly with mutable statics, the best place to keep track of event handle is either the API userdata or verb VcbData when a unique verb is use for both subscribe and unsubscribe.
 
-Note than when event handle is store within API user data, it is the responsibility of the developer to downcast from generic AfbApiControls trait to custom Api user data as defined by developer.
+Note than when event handle is stored within API user data, it is the responsibility of the developer to downcast from generic AfbApiControls trait to custom API user data as defined by developer.
 
-Note: to keep following example as simple as possible (subscribe,unsubscribe,push) actions are implemented in 3 different verbs. Which is very rare. Most of the time event are generated because some data need to be publish, and event push is attached to reading a device, a timer and anything that produce data asynchronously from any request.
+Note: to keep following example as simple as possible (subscribe, unsubscribe, push) actions are implemented in 3 different verbs, which is very rare. Most of the time events are generated because some data need to be publish, and event push is attached to reading a device, a timer and anything that produces data asynchronously from a request.
 
 ```rust
 use ApiUserData;
@@ -344,18 +344,18 @@ pub fn start(api: &AfbApi, api_data: &mut ApiUserData) -> Result<(), AfbError> {
 
 Timer are typically used to push event or to handle timeout. LibAfb supports two classes of timers:
 
-* full timer, that leverage linux kernel timerfd capabilities
-* delay timer, that rely on libafb job posting
+* full timer, that leverages linux kernel timerfd capabilities
+* delay timer, that relies on libafb job posting
 
-Timer callback are very similar to api/verb callback except that they require ```AfbTimerRegister!()``` and receive a timer
+Timer callbacks are very similar to api/verb callbacks except that they require ```AfbTimerRegister!()``` and receive a timer
 handle in place of a request handle.
 
 Full timer takes:
 
-* period: delay in ms that defines callback tic rate
-* count: the number of time, the timer should tic (default: zero== infinite)
+* period: delay in ms that defines callback tick rate
+* count: the number of time, the timer should tick (default: zero == infinite)
 
-Note: timer handle is allocated in heap and deleted only when decount reaches zero. If timer.set_count(0) it runs until afb_binder exit. User does not have to care about the timer handle lifecycle as AfbTimer::new leak the handle memory.
+Note: timer handle is allocated in heap and deleted only when remaining ticks (decount) reach zero. If timer.set_count(0) was used, the timer runs until afb_binder exits. User does not have to care about the timer handle lifecycle as AfbTimer::new leaks the handle memory.
 
 ```rust
 // Use timer vcbdata to store event handle that is normally available from API userdata
@@ -400,7 +400,7 @@ Delay timers are simpler and run only once. They take two params
 * delay: time in ms before raising the callback
 * watchdog: maximum time in second to run the callback
 
-At delay the callback is activated with signal==0. Is ever callback runs longer that watchdog callback is activated again with a signal value!=0.
+After delay expiry, the callback is activated with signal==0. If ever callback runs longer than watchdog, callback is activated again with a signal value!=0.
 
 ```rust
 // Job verb data is valid during all verb lifecycle

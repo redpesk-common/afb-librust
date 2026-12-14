@@ -13,9 +13,9 @@ WARNING: as of today afb-librust remains in early access phase and binary versio
 
 ## Rebuilding from source
 
-### Rust binding Dependencies
+### Rust binding dependencies
 
-afb-librust requires GCC to compile the glue between libafb/C and libafb/Rust. This glue is generated automatically through bindgen
+afb-librust requires GCC to compile the glue between libafb/C and libafb/Rust. This glue is automatically generated through bindgen
 but nevertheless requires a GCC/C compiler.
 
 * Declare redpesk repository: [(see doc)]({% chapter_link rp-cli-quickstart-doc.installation %})
@@ -32,7 +32,7 @@ but nevertheless requires a GCC/C compiler.
 * sample
   * serde-json
 
-Note: bingen & serde pull many other rust modules that are pulled automatically by cargo at build time.
+Note: bingen & serde require many other Rust modules that are automatically pulled by cargo at build time.
 
 ### Building
 

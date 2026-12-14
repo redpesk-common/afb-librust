@@ -1,25 +1,26 @@
-# Testing your RUST api
+# Testing your Rust API
 
 ![Rust binding architecture](assets/rust-tap-test-ui.png)
 
-## overview
+## Overview
 
 afb-librust provides a TAP (Test Anything Protocol) framework. Testing API may run either automatically in batch mode or on demand in REST/WebSocket mode.
-Technically a RUST test module in only a specialized binding. This allow to leverage afb-binder capabilities and user may choose to run test directly from
+Technically a Rust test module is only a specialized binding. This allows leveraging afb-binder capabilities and user may choose to run tests directly from
 APIs afb-binder process or from an external process.
 
 * first model is very convenient when using a source debugger.
-* second model allows to run the test suite from a host when APIs remains on the target.
+* second model allows running the test suite from a host when APIs remain on the target.
 
-Tests are created with ```AfbTapTest::new``` method. Newly created test should then be added to a group (AUTORUN is default group). Custom user defined group:
+Tests are created with ```AfbTapTest::new``` method. Newly created tests should then be added to a group (AUTORUN is default group).\
+Custom user defined group:
 
 * should be added to test API.
-* group uid should be attach a test exit label onsuccess/onerror
+* group UID should be attached to a test exit label onsuccess/onerror
 
-Test may run on two modes:
+Test may run in two modes:
 
-* API on demand mode: user selects a specify test/group and launch it from devtool UI, afb-client, CURL, ... TAP result are return JSON object.
-* AUTORUN automatic mode: in this case test start from 1st AUTORUN test and depending on onsuccess/onerror switch to a user defined group.
+* API on demand mode: user selects a specified test/group and launches it from devtool UI, afb-client, CURL, etc. TAP results are returned as JSON object.
+* AUTORUN automatic mode: in this case test starts from first AUTORUN test and, depending on onsuccess/onerror, switches to a user defined group.
 
 Example of CLI interaction
 ```
@@ -55,21 +56,21 @@ ok 2 - builtin-ping
 ok 3 - response-3s
 ```
 
-## coding a test
+## Coding a test
 
 A test is composed of
 
 * uid: this is a free text (spec reference, bug reference, ...)
-* api/verb: point on the API to be tested. Note:
+* api/verb: points to the API to be tested. Note:
   * one test suite may test multiple APIs
-  * api may either be local or remote
-  * optional api input arguments
+  * API may either be local or remote
+  * optional API input arguments
 * expected replies
   * status return (default 0)
-  * optional data. Note than when expect json replies jsonc::contains is used in place of jsonc::equal
+  * optional data: note than, when expected, json reply jsonc::contains is used in place of jsonc::equal
 * optional group labels
-  * onsuccess switch to new group if test succeed
-  * onerror same thing when test fails
+  * onsuccess switches to new group if test succeeds
+  * onerror switches to new group when test fails
 * optional timeout
   * default uses group timeout
   * group default uses suite default
@@ -89,10 +90,10 @@ let testb= AfbTapTest::new("MySimpleData", "rust-api", "verb_typed")
     ;
 ```
 
-## adding test to group
+## Adding test to group
 
-When not push directly into AUTORUN group, test are added a user defined group. Note that when using API/Ondemand mode each
-group generate a verb that execute corresponding group, when each test within the group generate a verb prefixed with group/uid.
+When not pushed directly into AUTORUN group, tests are added in a user defined group. Note that when using API/Ondemand mode each
+group generates a verb that executes corresponding group, when each test within the group generates a verb prefixed with group/uid.
 
 ```rust
 let loa_group= AfbTapGroup::new("check-loa")
@@ -103,17 +104,17 @@ let loa_group= AfbTapGroup::new("check-loa")
     ;
 ```
 
-## adding test and group to test suite
+## Adding test and group to test suite
 
 The test suite contains:
 
 * builtin AUTORUN group
 * optionally user defined groups
 * flags:
-  * autorun: true/false launch or not autorun a afb-binder startup
-  * autoexit: true/false exit afb-binder process at the end test
-  * output: JSON/TAP defined default output format with using autorun mode. Api/Ondemand only support JSON(TAP).
-* finalize: start test suite processing.
+  * autorun: true/false, launches (or not) autorun at afb-binder startup
+  * autoexit: true/false, exits afb-binder process at the end of the test
+  * output: JSON/TAP defined default output format when using autorun mode. Api/Ondemand only supports JSON(TAP).
+* finalize: starts test suite processing
 
 ```rust
 impl AfbApiControls for TapUserData {
@@ -143,7 +144,7 @@ fn start(&mut self, api: &AfbApi) -> i32 {
 
 ## Adding your test suite within a binding
 
-As RUST TAP suite is a binding, its requires as for any other binding an API to be created. Technically TAP test suite only start when API is created within API ```start``` method of AfbApiControls trait.
+As Rust TAP suite being a binding, it requires, as for any other binding, an API to be created. Technically TAP test suite only starts when API is created with API ```start``` method of AfbApiControls trait.
 
 ```rust
 pub fn binding_test_init(rootv4: AfbApiV4, jconf: JsoncObj) -> i32 {
