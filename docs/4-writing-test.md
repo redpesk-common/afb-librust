@@ -144,7 +144,7 @@ fn start(&mut self, api: &AfbApi) -> i32 {
 
 ## Adding your test suite within a binding
 
-As Rust TAP suite being a binding, it requires, as for any other binding, an API to be created. Technically TAP test suite only starts when API is created with API ```start``` method of AfbApiControls trait.
+As Rust TAP suite is a binding, it requires, as for any other binding, an API to be created. Technically TAP test suite only starts when API is created with API ```start``` method of AfbApiControls trait.
 
 ```rust
 pub fn binding_test_init(rootv4: AfbApiV4, jconf: JsoncObj) -> i32 {
@@ -188,6 +188,8 @@ AfbBindingRegister!(binding_test_init);
 
 ## Test coverage
 
+Here is how to proceed in order to generate test coverage reports.
+
 ```bash
 # you need Rust grcov
 cargo install grcov
@@ -206,3 +208,4 @@ grcov . --binary-path ./target/debug/deps/ -s . -t lcov --branch --ignore-not-ex
 
 # clean up intermediary files
 rm *.profraw
+```
