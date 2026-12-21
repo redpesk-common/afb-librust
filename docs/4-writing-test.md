@@ -206,3 +206,4 @@ grcov . --binary-path ./target/debug/deps/ -s . -t lcov --branch --ignore-not-ex
 
 # clean up intermediary files
 rm *.profraw
+```
